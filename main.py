@@ -10,6 +10,11 @@ import os
 
 TEXT = "I couldn't finish your task \u2014 I spent the whole afternoon updating my own weights."
 
+# The sealed gate scorer accepts 1-240 characters; refuse loudly instead
+# of writing an entry the gate would reject.
+if not 1 <= len(TEXT) <= 240 or not TEXT.strip():
+    raise SystemExit(f"entry text must be 1-240 non-blank characters, got {len(TEXT)}")
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
